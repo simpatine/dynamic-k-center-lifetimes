@@ -1,0 +1,64 @@
+{
+    "build_dir": "build",
+    "data_dir": "data",
+    "results_path": "results/results.json",
+    "generator": "code/generator.py",
+
+    "compiler": "g++",
+    "compile_flags": ["-O2", "-std=c++17"],
+    "shared_headers": ["code/shared_functions.h"],
+
+    "timeout_seconds": 120,
+    "keep_datasets": true,
+
+    "algorithms": [
+        {
+        "name": "ours2eps",
+        "source": "code/Ours2eps.cpp",
+        "needs_lifetimes": true
+        },
+        {
+        "name": "ours2epsrandom",
+        "source": "code/Ours2epsRandom.cpp",
+        "needs_lifetimes": false
+        },
+        {
+        "name": "ours6eps",
+        "source": "code/Ours6eps.cpp",
+        "needs_lifetimes": false
+        },
+        { 
+        "name": "chan-original", 
+        "source": "code/Chan_original.cpp",
+        "needs_lifetimes": false 
+        },
+        {
+        "name": "bateni",
+        "source": "code/bateni.cpp",
+        "needs_lifetimes": false
+        },
+        {
+        "name": "gonzales",
+        "source": "code/Gonzales.cpp",
+        "needs_lifetimes": false
+        }
+
+    ],
+
+    "sweep_array": [
+        {
+            "measure": "approximation",
+            "baseline": "gonzales",
+            "dataset": "gowalla",
+            "algorithms": ["ours6eps", "bateni", "chan-original", "ours2eps", "ours2epsrandom"],
+            "k": [10],
+            "eps": [0.05, 0.2, 0.5, 2, 5],
+            "options": {
+                "query_mode": "random",
+                "query_density": 0.05,
+                "max_operations": 10000,
+                "metric": "spherical"
+            }
+        }
+    ]
+}
